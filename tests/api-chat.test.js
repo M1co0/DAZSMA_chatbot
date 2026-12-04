@@ -74,6 +74,47 @@ test("chat endpoint validates input and handles Groq responses safely", async ()
       JSON.parse(forwardedRequest.options.body).messages[1].content,
       "Hello"
     );
+    const systemPrompt = JSON.parse(
+      forwardedRequest.options.body
+    ).messages[0].content;
+    for (const fact of [
+      "student-built information assistant prototype",
+      "Inarawan, Antipolo City, Rizal",
+      "formerly known as Joseph Marello Academy",
+      "founded in 1978",
+      "Rev. Fr. Guido Coletti, OSJ",
+      "Oblates of Saint Joseph (OSJ)",
+      "Mr. Osmond B. Baylen",
+      "School Year 2025-2026",
+      "Josephite-Marellian spirit",
+      "nation-building",
+      "preschool, elementary, junior high school (JHS), and senior high school (SHS)",
+      "TVL (Home Economics track)",
+      "Supreme Student Government (SSG)",
+      "Marello Day",
+      "OSJACAA",
+      "OSJAA",
+      "badminton, and table tennis",
+      "April or May",
+      "Good Moral Certificate",
+      "Confirmation Certificate",
+      "monthly or quarterly payment plans",
+      "5% tuition discount",
+      "100% discount for one of the twins",
+      "10% for the second child",
+      "40% for the third child",
+      "70% for both the fourth and fifth child",
+      "20% off tuition",
+      "PHP 9,000",
+      "PHP 14,000",
+      "PHP 17,500",
+      "Audio-Visual Room (AVR)",
+      "multiple multi-story buildings",
+      "Please reach out to us via our official Facebook page",
+      "Do not imply authorization or endorsement"
+    ]) {
+      assert.ok(systemPrompt.toLowerCase().includes(fact.toLowerCase()), fact);
+    }
 
     global.fetch = async () =>
       new Response(

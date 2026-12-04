@@ -9,6 +9,7 @@ A student-built prototype of a conversational interface for common school inquir
 - Responsive chat interface with suggested questions.
 - Vercel serverless API endpoint that sends questions to Groq.
 - Provider key and system prompt stay on the server, not in browser JavaScript.
+- Server-side school reference information covers history, mission, programs, events, enrollment, listed fees/discounts, and facilities.
 - Markdown responses are sanitized before display.
 - User-submitted text is rendered as text, not HTML.
 
@@ -91,5 +92,6 @@ node --test
 ## Limitations
 
 - Model responses can be inaccurate or outdated. Users should verify admissions, tuition, and policy information directly with the school.
+- The principal detail is specifically labeled for S.Y. 2025-2026; listed dates, fees, discounts, vouchers, and requirements should be confirmed with the school.
 - No school authorization or endorsement is implied.
 - The serverless function requires `GROQ_API_KEY` to be configured in Vercel; without it, the chat API returns a configuration error.
